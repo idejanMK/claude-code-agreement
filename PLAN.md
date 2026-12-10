@@ -5,13 +5,13 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 
 ## At a glance
 
-- **Branch:** `main`, clean
-- **Now:** 1.1 closed; M1 done. Next: pick one — first real `/new-project` on a spec, or a backlog item (B1–B4)
-- **Your turn:** —
+- **Branch:** `feature/2.1-session-naming`
+- **Now:** 2.1 closed; next: 2.2 shaped from B5–B8 (`/interview`)
+- **Your turn:** approve the merge of `feature/2.1-session-naming` into main
 - **Blocked on:** —
 
 ## Open phase
 
 - **Phase file:** none
 - **Next proposed:** —
-- **Previous closed:** [1.1 — Installable package](records/phases/1.1.md)
+- **Previous closed:** [2.1 — Session naming](records/phases/2.1.md)

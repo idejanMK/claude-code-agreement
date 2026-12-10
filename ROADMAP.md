@@ -8,6 +8,7 @@ Grammar: `~/.claude/rules/records.md`. Hot state: `PLAN.md`. The open phase: `re
 | ID | Name | Status |
 |---|---|---|
 | M1 | Installable package | closed 2026-11-22 |
+| M2 | Working in many sessions | open |
 
 ## M1 — Installable package
 
@@ -19,15 +20,45 @@ and can check that the install is exact.
 |---|---|---|---|
 | 1.1 | Installable package | closed 2026-11-22 · ~$15.29 (1 session) | [1.1](records/phases/1.1.md) |
 
+## M2 — Working in many sessions
+
+The owner runs several sessions at once, across projects and from the Remote Control list. Each one says
+what it is working on without being asked: the ID and the heading from the records.
+
+| Phase | Name | Status | File |
+|---|---|---|---|
+| 2.1 | Session naming | closed 2026-12-10 · ~$9.66 (2 sessions) | [2.1](records/phases/2.1.md) |
+
 ## Decisions
 
 ### Index by topic
-- **Process and scope:** D1, D3, D5, D7, D13
+- **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16
 - **Install and check:** D2, D4, D6, D8
 - **Records and housekeeping:** D9, D10, D12
 - **Privacy:** D11
 
 ### Log (newest first)
+
+#### D16 — No map-keeping agent; doc drift is caught by the reviewer
+2026-12-10 — The owner asked whether a cheap (Haiku) agent should keep a codebase map and the docs
+current after every task. The orchestrator advised against it and the owner moved on without contesting: six months of
+usage show no navigation friction (search is a listed strength; the frictions are buggy drafts, wrong
+approach, misread requests); a generated map goes stale and is trusted over the code; it costs a run
+per task plus context in every session. Kept instead: one line in the reviewer's brief (B8). Would be
+reopened by a measurement showing repeated rediscovery of structure before first edits.
+
+#### D15 — The agreement must remove more friction than it adds
+2026-12-10 — The owner: the agreement must not become "more obstacles than the benefit we want from
+it", and must be updated as it learns. Every change to it is judged by that, and a rule or hook that
+blocks good work (as the session guard did to commits, B5) is a bug, not a safety margin.
+
+#### D14 — Sessions that start work are named from the records by a hook
+2026-11-25 — A UserPromptSubmit hook sets the title `<ID> <heading>` when a prompt starts work
+(`go <id>`, `/open-phase`, `/close-phase`). A hook, not the records mod, so naming works with the mod
+off. No project prefix: the owner sees which project a session belongs to anyway (their call). A title
+the owner set by hand is never overwritten; the latest work wins over the hook's own earlier name; a
+session that only asks questions keeps its generated title. Shaped in a session of another project and
+brought here by the owner. Replaces nothing.
 
 #### D13 — Cold-resume gate: threshold $5, the block reads as two numbered choices
 2026-11-24 — The owner: the gate "blocks new prompts; it should ask and offer a choice". Checked against
@@ -112,6 +143,17 @@ files: no names, paths, emails or server details.
 
 Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `✗ reason`. Newest first.
 
+- B8 (2026-12-10) The reviewer flags any line in CLAUDE.md, the README or the phase file that the
+  change under review makes false (doc drift caught where it is made; D16).
+- B7 (2026-12-10) Coding rule: edits go through the Edit tool, not regex or sed scripts; on Windows
+  they lose escapes and skip CRLF files silently (seen in the usage report and in 2.1.2 here).
+- B6 (2026-12-10) Offer a worktree at session start when the boot brief lists another session active
+  in this checkout within the last hour; older ones are listed only. Open: two worktrees each write
+  `project-accounting.json`, a merge conflict to solve first. The rule existed; nothing made it act.
+- B5 (2026-12-10) Commit before handoff: the handoff hook's block reason never says commit, and the
+  guard's parked message says "commit the handoff", a gitignored file. Fix both messages and the
+  agreement's "Context is money" line. Reviewed work sat uncommitted in two sessions (usage report).
+
 - B4 (2026-11-22) Revisit plugin packaging if plugins gain rules, statusLine or settings support.
 - B3 (2026-11-22) Ship a generic headless-browser verify skill: the agreement says "drive the real flow
   in the headless browser" but the package ships none.
@@ -127,6 +169,19 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - `setup.js` maps `$HOME/.claude` and `~/.claude` to the config dir only when that dir ends in
   `/.claude`; under a custom `CLAUDE_CONFIG_DIR` they would be a false "present".
 - The package threshold (0.35) is the value in use, so the owner's install is exact with no kept clash.
+
+### Hooks
+- Test a hook against a captured real input from a long-lived session, not a hand-built one: three
+  2.1.2 walks failed on inputs the unit tests never had (editor tag blocks, moved `cwd`, pruned state).
+- `session_title` is set for any custom title, a hook's included; only a state file tells the owner's
+  rename from the hook's own earlier name.
+- A UserPromptSubmit `prompt` can start with editor-added blocks (`<browser_instruction>…`) before the
+  typed text; match after skipping them.
+- A session's `cwd` is not the project root once it has `cd`'d; a hook needing the records walks up to
+  PLAN.md.
+- `context-handoff-stop.js` deletes top-level files in `~/.claude/state` older than 7 days; state that
+  must outlive a long break lives in a subfolder.
+- Under Git Bash on Windows a POSIX `cwd` (`/d/...`) is unreadable by Node; hand tests use `pwd -W`.
 
 ### Tooling
 - `node --test tests/` fails on Node 24 (the dir is read as a module); use `node --test "tests/*.test.js"`.

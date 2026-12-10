@@ -52,7 +52,248 @@
           "est_usd": 0.03
         }
       }
+    },
+    {
+      "session_id": "de67679c-dd65-4003-8d81-d35ee5b6b878",
+      "active_hours": 0.71,
+      "date": "2026-11-24",
+      "started": "2026-11-24T23:37:13.357Z",
+      "last_activity": "2026-11-25T00:19:46.973Z",
+      "branches": [
+        "main",
+        "feature/2.1-session-naming"
+      ],
+      "turns": 58,
+      "subagent_transcripts": 2,
+      "tokens_total": 6025346,
+      "est_usd": 6.34,
+      "est_usd_main": 6.23,
+      "est_usd_subagents": 0.11,
+      "unpriced_models": [],
+      "models": {
+        "claude-fable-5-1": {
+          "turns": 50,
+          "input": 1330,
+          "cache_write": 119123,
+          "cache_read": 5545277,
+          "output": 49002,
+          "est_usd": 6.23
+        },
+        "claude-haiku-5-5": {
+          "turns": 5,
+          "input": 10,
+          "cache_write": 90101,
+          "cache_read": 157555,
+          "output": 5952,
+          "est_usd": 0.02
+        },
+        "claude-sonnet-5-5": {
+          "turns": 3,
+          "input": 8,
+          "cache_write": 16901,
+          "cache_read": 35616,
+          "output": 4471,
+          "est_usd": 0.09
+        }
+      }
+    },
+    {
+      "session_id": "216da905-618a-481a-ab44-28b4f8c5c4c1",
+      "active_hours": 0.01,
+      "date": "2026-11-24",
+      "started": "2026-11-24T23:52:30.787Z",
+      "last_activity": "2026-11-24T23:53:20.061Z",
+      "branches": [
+        "main"
+      ],
+      "turns": 9,
+      "subagent_transcripts": 0,
+      "tokens_total": 622844,
+      "est_usd": 0.3,
+      "est_usd_main": 0.3,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-sonnet-5-5": {
+          "turns": 9,
+          "input": 20,
+          "cache_write": 45685,
+          "cache_read": 571576,
+          "output": 5563,
+          "est_usd": 0.3
+        }
+      }
+    },
+    {
+      "session_id": "c26ef947-92b6-40bd-b0b6-83f357c9a9aa",
+      "active_hours": 0.01,
+      "date": "2026-11-24",
+      "started": "2026-11-24T23:54:30.244Z",
+      "last_activity": "2026-11-24T23:54:49.310Z",
+      "branches": [
+        "main"
+      ],
+      "turns": 5,
+      "subagent_transcripts": 0,
+      "tokens_total": 317089,
+      "est_usd": 0.19,
+      "est_usd_main": 0.19,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-sonnet-5-5": {
+          "turns": 5,
+          "input": 12,
+          "cache_write": 35907,
+          "cache_read": 278870,
+          "output": 2300,
+          "est_usd": 0.19
+        }
+      }
+    },
+    {
+      "session_id": "23c8f387-1541-46f6-b820-7187856c21c0",
+      "active_hours": 0,
+      "date": "2026-11-24",
+      "started": "2026-11-24T23:55:38.447Z",
+      "last_activity": "2026-11-24T23:55:38.487Z",
+      "branches": [
+        "main"
+      ],
+      "turns": 1,
+      "subagent_transcripts": 0,
+      "tokens_total": 56628,
+      "est_usd": 0.11,
+      "est_usd_main": 0.11,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-sonnet-5-5": {
+          "turns": 1,
+          "input": 2,
+          "cache_write": 25260,
+          "cache_read": 31132,
+          "output": 234,
+          "est_usd": 0.11
+        }
+      }
+    },
+    {
+      "session_id": "b1ddbb7a-96bc-4b03-9293-b854bf50829b",
+      "active_hours": 0,
+      "date": "2026-11-24",
+      "started": "2026-11-24T23:56:16.638Z",
+      "last_activity": "2026-11-24T23:56:29.511Z",
+      "branches": [
+        "main"
+      ],
+      "turns": 3,
+      "subagent_transcripts": 0,
+      "tokens_total": 188933,
+      "est_usd": 0.17,
+      "est_usd_main": 0.17,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-sonnet-5-5": {
+          "turns": 3,
+          "input": 6,
+          "cache_write": 34762,
+          "cache_read": 152439,
+          "output": 1726,
+          "est_usd": 0.17
+        }
+      }
+    },
+    {
+      "session_id": "bb6edaec-823f-4d20-af59-4cc5587af87e",
+      "active_hours": 0,
+      "date": "2026-11-25",
+      "started": "2026-11-25T00:00:09.033Z",
+      "last_activity": "2026-11-25T00:00:25.702Z",
+      "branches": [
+        "main"
+      ],
+      "turns": 2,
+      "subagent_transcripts": 0,
+      "tokens_total": 126452,
+      "est_usd": 0.19,
+      "est_usd_main": 0.19,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-sonnet-5-5": {
+          "turns": 2,
+          "input": 6,
+          "cache_write": 39483,
+          "cache_read": 84427,
+          "output": 2536,
+          "est_usd": 0.19
+        }
+      }
+    },
+    {
+      "session_id": "b941263a-4da1-4d6f-8d33-4a7aeafefc96",
+      "active_hours": 0.71,
+      "date": "2026-11-25",
+      "started": "2026-11-25T00:18:40.910Z",
+      "last_activity": "2026-12-10T13:10:39.218Z",
+      "branches": [
+        "feature/2.1-session-naming"
+      ],
+      "turns": 53,
+      "subagent_transcripts": 2,
+      "tokens_total": 5902185,
+      "est_usd": 3.32,
+      "est_usd_main": 3.16,
+      "est_usd_subagents": 0.17,
+      "unpriced_models": [],
+      "models": {
+        "claude-sonnet-5-5": {
+          "turns": 23,
+          "input": 50,
+          "cache_write": 188923,
+          "cache_read": 1289543,
+          "output": 15779,
+          "est_usd": 0.98
+        },
+        "claude-opus-5-5": {
+          "turns": 30,
+          "input": 74,
+          "cache_write": 126794,
+          "cache_read": 4257044,
+          "output": 23978,
+          "est_usd": 2.35
+        }
+      }
+    },
+    {
+      "session_id": "9b9c558d-8d45-45bb-9a6d-252d92d6361a",
+      "active_hours": 0.02,
+      "date": "2026-12-10",
+      "started": "2026-12-10T13:12:15.087Z",
+      "last_activity": "2026-12-10T13:13:27.469Z",
+      "branches": [
+        "feature/2.1-session-naming"
+      ],
+      "turns": 13,
+      "subagent_transcripts": 0,
+      "tokens_total": 988047,
+      "est_usd": 0.78,
+      "est_usd_main": 0.78,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-opus-5-5": {
+          "turns": 13,
+          "input": 28,
+          "cache_write": 56777,
+          "cache_read": 924169,
+          "output": 7073,
+          "est_usd": 0.78
+        }
+      }
     }
   ],
-  "total_est_usd": 15.29
+  "total_est_usd": 26.69
 }

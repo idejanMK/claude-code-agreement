@@ -32,12 +32,25 @@ what it is working on without being asked: the ID and the heading from the recor
 ## Decisions
 
 ### Index by topic
-- **Process and scope:** D1, D3, D5, D7, D13, D14
+- **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16
 - **Install and check:** D2, D4, D6, D8
 - **Records and housekeeping:** D9, D10, D12
 - **Privacy:** D11
 
 ### Log (newest first)
+
+#### D16 — No map-keeping agent; doc drift is caught by the reviewer
+2026-12-10 — The owner asked whether a cheap (Haiku) agent should keep a codebase map and the docs
+current after every task. The orchestrator advised against it and the owner moved on without contesting: six months of
+usage show no navigation friction (search is a listed strength; the frictions are buggy drafts, wrong
+approach, misread requests); a generated map goes stale and is trusted over the code; it costs a run
+per task plus context in every session. Kept instead: one line in the reviewer's brief (B8). Would be
+reopened by a measurement showing repeated rediscovery of structure before first edits.
+
+#### D15 — The agreement must remove more friction than it adds
+2026-12-10 — The owner: the agreement must not become "more obstacles than the benefit we want from
+it", and must be updated as it learns. Every change to it is judged by that, and a rule or hook that
+blocks good work (as the session guard did to commits, B5) is a bug, not a safety margin.
 
 #### D14 — Sessions that start work are named from the records by a hook
 2026-11-25 — A UserPromptSubmit hook sets the title `<ID> <heading>` when a prompt starts work
@@ -129,6 +142,17 @@ files: no names, paths, emails or server details.
 ## Backlog
 
 Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `✗ reason`. Newest first.
+
+- B8 (2026-12-10) The reviewer flags any line in CLAUDE.md, the README or the phase file that the
+  change under review makes false (doc drift caught where it is made; D16).
+- B7 (2026-12-10) Coding rule: edits go through the Edit tool, not regex or sed scripts; on Windows
+  they lose escapes and skip CRLF files silently (seen in the usage report and in 2.1.2 here).
+- B6 (2026-12-10) Offer a worktree at session start when the boot brief lists another session active
+  in this checkout within the last hour; older ones are listed only. Open: two worktrees each write
+  `project-accounting.json`, a merge conflict to solve first. The rule existed; nothing made it act.
+- B5 (2026-12-10) Commit before handoff: the handoff hook's block reason never says commit, and the
+  guard's parked message says "commit the handoff", a gitignored file. Fix both messages and the
+  agreement's "Context is money" line. Reviewed work sat uncommitted in two sessions (usage report).
 
 - B4 (2026-11-22) Revisit plugin packaging if plugins gain rules, statusLine or settings support.
 - B3 (2026-11-22) Ship a generic headless-browser verify skill: the agreement says "drive the real flow

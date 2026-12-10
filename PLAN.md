@@ -6,8 +6,8 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 ## At a glance
 
 - **Branch:** `feature/2.1-session-naming`
-- **Now:** 2.1 open — 2.1.2 and 2.1.3 built; your VS Code walk of 2.1.2, then install + check, then close
-- **Your turn:** 2.1.2 verify lines (1) (2) (4): the VS Code walk
+- **Now:** 2.1 open — 2.1.2 verified, installed, `check` exact; close from a new session. Then 2.2 from B5–B8
+- **Your turn:** a new session here, type `/close-phase` (checks 2.1.3 (1) and closes)
 - **Blocked on:** —
 
 ## Open phase

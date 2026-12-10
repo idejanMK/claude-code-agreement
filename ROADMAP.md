@@ -36,12 +36,20 @@ work, cost rows or the truth of the docs when it ends, hands off or shares the p
 
 ### Index by topic
 - **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16, D17
-- **Cost ledger:** D18
+- **Cost ledger:** D18, D19
 - **Install and check:** D2, D4, D6, D8
 - **Records and housekeeping:** D9, D10, D12
 - **Privacy:** D11
 
 ### Log (newest first)
+
+#### D19 — Accounting is a reference estimate: it never costs effort or blocks work
+2026-12-10 — The owner at 2.2's gate 1: the cost ledger "is just an estimate and just for some kind of
+reference"; when it causes a problem, take the simplest way out that keeps the real work moving, and
+spend no build effort on it. So 2.2.2 (the root walk and the `--merge-ledger` mode) is dropped, and a
+ledger merge conflict is settled by keeping either side. Accepted: rows from a session that changed
+folder, or from the losing side of a conflict, may be missing. Replaces D18's merge mode; D18's
+"commit the ledger before the merge" stays, as it costs one command.
 
 #### D18 — The cost ledger merges by a command, not a git driver
 2026-12-10 — Two worktrees each add rows to `project-accounting.json` and conflict at merge (B6), and

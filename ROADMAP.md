@@ -29,7 +29,7 @@ work, cost rows or the truth of the docs when it ends, hands off or shares the p
 
 | Phase | Name | Status | File |
 |---|---|---|---|
-| 2.2 | Sessions without lost work | proposed | [2.2](records/phases/2.2.md) |
+| 2.2 | Sessions without lost work | open 2026-12-10 | [2.2](records/phases/2.2.md) |
 | 2.1 | Session naming | closed 2026-12-10 · ~$9.66 (2 sessions) | [2.1](records/phases/2.1.md) |
 
 ## Decisions

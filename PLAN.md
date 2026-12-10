@@ -6,12 +6,12 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 ## At a glance
 
 - **Branch:** `feature/2.2-no-lost-work`
-- **Now:** 2.2 proposed from B5–B9; verify lines await gate 1
-- **Your turn:** approve 2.2's verify lines, then `/open-phase 2.2`
+- **Now:** 2.2 open — first task 2.2.1
+- **Your turn:** — (2.2.4 (1) later: open a second session and accept the worktree offer)
 - **Blocked on:** —
 
 ## Open phase
 
-- **Phase file:** none
-- **Next proposed:** [2.2 — Sessions without lost work](records/phases/2.2.md)
+- **Phase file:** [2.2 — Sessions without lost work](records/phases/2.2.md)
+- **Next proposed:** —
 - **Previous closed:** [2.1 — Session naming](records/phases/2.1.md)

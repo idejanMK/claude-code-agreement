@@ -18,7 +18,9 @@ the one being closed.
 3. FULL profile: `demos/<id>-demo.md` exists and is committed; every evidence file it links lives
    under `demos/<id>/` (moved there from `.scratch/`), not in `.scratch/`.
 4. Cost: sum the rows in `project-accounting.json` whose `branches` include the phase branch →
-   `~$X (N sessions)`. Never a hand-written figure; if the file is absent, write `not tracked`.
+   `~$X (N sessions; this closing session not counted)`: its row is written after each reply, so it
+   is never complete at closure. Never a hand-written figure; if the file is absent, write `not
+   tracked`. The cost is a reference estimate: it never holds up a closure.
 
 ## Steps
 1. `## Closure` in the phase file: one line per verify line (met / not met / dropped, who, how), the
@@ -35,8 +37,13 @@ the one being closed.
 6b. Housekeeping: anything still in `.scratch/` is deleted (`rm -rf .scratch/*`); what a demo or
    phase file links was moved out in gate 3. Say what was removed in one line.
 7. One commit `docs(<id>): close phase — <title> (cost ~$X, N sessions)`; push the branch.
-8. Propose, do not run: `git checkout main && git merge --no-ff <branch> && git push && git branch -d
-   <branch>` (rebase first if main moved; CI green where CI exists).
+8. Propose, do not run (if main moved, rebase first and push the branch with `--force-with-lease`;
+   CI green where CI exists). The first part commits
+   the ledger row written since step 7, which would otherwise block the checkout:
+   `(git diff --quiet -- project-accounting.json || git commit -qm "chore(<id>): accounting" --
+   project-accounting.json) && git push && git checkout main && git merge --no-ff <branch> && git push
+   && git branch -d <branch> && git push origin --delete <branch>`. The row written after the merge
+   stays uncommitted on main and rides into the next branch; it is never committed to main.
 
 ## Report
 `🏁 <id>: <title> — closed`, the Closure link, each verify line's verdict in one line, the cost, and

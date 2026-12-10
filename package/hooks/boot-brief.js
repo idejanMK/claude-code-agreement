@@ -100,9 +100,18 @@ try {
 } catch {}
 
 if (rec) {
-  const others = guard.others(rec).map(
+  const list = guard.others(rec);
+  const others = list.map(
     (o) => `- ${o.id.slice(0, 8)}: ${o.busyNow ? "WORKING now" : "idle"}, last active ${o.ago} min ago`
   );
+  // One session per checkout: a session active within the hour means this one is a second
+  // session, so the first message offers a worktree (an offer, never a block or an automatic move).
+  if (list.some((o) => o.ago <= 60)) {
+    others.push(
+      "→ Active within the hour: in your first message, offer to work in a worktree (one session " +
+        "per checkout). On yes, make it on its own branch and work there; on no, carry on here."
+    );
+  }
   section("other Claude sessions in this checkout", others.join("\n"));
 }
 

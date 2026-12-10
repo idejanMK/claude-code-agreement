@@ -29,7 +29,7 @@ work, cost rows or the truth of the docs when it ends, hands off or shares the p
 
 | Phase | Name | Status | File |
 |---|---|---|---|
-| 2.2 | Sessions without lost work | open 2026-12-10 | [2.2](records/phases/2.2.md) |
+| 2.2 | Sessions without lost work | closed 2026-12-11 · ~$5.96 (2 sessions) | [2.2](records/phases/2.2.md) |
 | 2.1 | Session naming | closed 2026-12-10 · ~$9.66 (2 sessions) | [2.1](records/phases/2.1.md) |
 
 ## Decisions
@@ -177,15 +177,15 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - B9 (2026-12-10) The cost hook writes after every reply, so at a phase merge the ledger has a row newer
   than the closing commit and `git checkout main` refuses; it was committed by hand at 2.1's merge. → 2.2
 - B8 (2026-12-10) The reviewer flags any line in CLAUDE.md, the README or the phase file that the
-  change under review makes false (doc drift caught where it is made; D16).
+  change under review makes false (doc drift caught where it is made; D16). → 2.2.5
 - B7 (2026-12-10) Coding rule: edits go through the Edit tool, not regex or sed scripts; on Windows
-  they lose escapes and skip CRLF files silently (seen in the usage report and in 2.1.2 here).
+  they lose escapes and skip CRLF files silently (seen in the usage report and in 2.1.2 here). → 2.2.5
 - B6 (2026-12-10) Offer a worktree at session start when the boot brief lists another session active
   in this checkout within the last hour; older ones are listed only. Open: two worktrees each write
-  `project-accounting.json`, a merge conflict to solve first. The rule existed; nothing made it act.
+  `project-accounting.json`, a merge conflict to solve first. The rule existed; nothing made it act. → 2.2.4
 - B5 (2026-12-10) Commit before handoff: the handoff hook's block reason never says commit, and the
   guard's parked message says "commit the handoff", a gitignored file. Fix both messages and the
-  agreement's "Context is money" line. Reviewed work sat uncommitted in two sessions (usage report).
+  agreement's "Context is money" line. Reviewed work sat uncommitted in two sessions (usage report). → 2.2.1
 
 - B4 (2026-11-22) Revisit plugin packaging if plugins gain rules, statusLine or settings support.
 - B3 (2026-11-22) Ship a generic headless-browser verify skill: the agreement says "drive the real flow
@@ -217,6 +217,8 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - Under Git Bash on Windows a POSIX `cwd` (`/d/...`) is unreadable by Node; hand tests use `pwd -W`.
 
 ### Tooling
+- `/close-phase` gate 4's "this closing session not counted" assumes a separate closing session; when
+  the phase ran in that same session, count its row up to the closing commit and say so (D19).
 - `node --test tests/` fails on Node 24 (the dir is read as a module); use `node --test "tests/*.test.js"`.
 - Claude Code's safety check refuses `rm -rf` on a variable or glob target: scratch walks use literal
   paths under the session scratchpad and delete files by name.

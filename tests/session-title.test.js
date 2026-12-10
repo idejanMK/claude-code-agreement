@@ -2,7 +2,22 @@
 // (records/phases/2.1.md) before the implementation.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { parseWorkPrompt, titleFor, openPhaseId, shouldSet } = require("../package/hooks/session-title.js");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { parseWorkPrompt, titleFor, openPhaseId, shouldSet, projectRoot } = require("../package/hooks/session-title.js");
+
+// A bug we hit in the 2.1.2 walk: a session that had cd'd into package/hooks lost its naming.
+test("projectRoot: walks up from a subfolder to the folder holding PLAN.md; none → null", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "st-root-"));
+  const deep = path.join(root, "package", "hooks");
+  fs.mkdirSync(deep, { recursive: true });
+  assert.equal(projectRoot(deep), null);
+  fs.writeFileSync(path.join(root, "PLAN.md"), "# PLAN\n");
+  assert.equal(projectRoot(deep), root);
+  assert.equal(projectRoot(root), root);
+  fs.rmSync(root, { recursive: true, force: true });
+});
 
 const PHASE = `# 2.1 — Session naming
 

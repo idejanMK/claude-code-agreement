@@ -5,7 +5,7 @@
 // records/phases/<n>.<k>.md; close adds " · close"). No model call. Same effect as /rename.
 //
 // - The owner's own name wins: the hook remembers the last title it set in
-//   ~/.claude/state/session-title-<session_id>.txt. If the session already has a custom
+//   ~/.claude/state/session-titles/<session_id>.txt. If the session already has a custom
 //   title that is not the one we set, the owner renamed it and the hook does nothing.
 // - The latest work wins: a title we set is replaced when the next `go` names another task.
 // - Any other prompt is left alone; a session that only asks questions keeps its generated title.
@@ -64,6 +64,17 @@ function shouldSet({ sessionTitle, lastSet, next }) {
   return true;
 }
 
+// The nearest folder at or above `start` holding PLAN.md; the session's cwd may be a subfolder.
+function projectRoot(start) {
+  let dir = path.resolve(start);
+  for (;;) {
+    if (fs.existsSync(path.join(dir, "PLAN.md"))) return dir;
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
+  }
+}
+
 function read(file) {
   try {
     return fs.readFileSync(file, "utf8");
@@ -76,15 +87,18 @@ function main() {
   const input = JSON.parse(fs.readFileSync(0, "utf8").replace(/^﻿/, "") || "{}");
   const work = parseWorkPrompt(input.prompt);
   if (!work || !input.session_id) return;
-  const root = input.cwd || process.cwd();
+  const root = projectRoot(input.cwd || process.cwd());
+  if (!root) return;
   if (!work.id) work.id = openPhaseId(read(path.join(root, "PLAN.md")));
   if (!work.id) return;
   const phaseId = work.kind === "go" ? work.id.split(".").slice(0, 2).join(".") : work.id;
   const next = titleFor(work, read(path.join(root, "records", "phases", `${phaseId}.md`)));
   if (!next) return;
 
-  const stateDir = path.join(os.homedir(), ".claude", "state");
-  const marker = path.join(stateDir, `session-title-${input.session_id}.txt`);
+  // A subfolder: the handoff hook prunes top-level state files after 7 days, and a session
+  // resumed later would then take its own earlier title for the owner's rename.
+  const stateDir = path.join(os.homedir(), ".claude", "state", "session-titles");
+  const marker = path.join(stateDir, `${input.session_id}.txt`);
   const lastSet = (read(marker) || "").trim() || null;
   if (!shouldSet({ sessionTitle: input.session_title, lastSet, next })) return;
 
@@ -93,7 +107,7 @@ function main() {
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "UserPromptSubmit", sessionTitle: next } }));
 }
 
-module.exports = { parseWorkPrompt, titleFor, openPhaseId, shouldSet };
+module.exports = { parseWorkPrompt, titleFor, openPhaseId, shouldSet, projectRoot };
 
 if (require.main === module) {
   try {

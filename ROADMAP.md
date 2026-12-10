@@ -27,7 +27,7 @@ what it is working on without being asked: the ID and the heading from the recor
 
 | Phase | Name | Status | File |
 |---|---|---|---|
-| 2.1 | Session naming | open 2026-11-25 | [2.1](records/phases/2.1.md) |
+| 2.1 | Session naming | closed 2026-12-10 · ~$9.66 (2 sessions) | [2.1](records/phases/2.1.md) |
 
 ## Decisions
 
@@ -169,6 +169,19 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - `setup.js` maps `$HOME/.claude` and `~/.claude` to the config dir only when that dir ends in
   `/.claude`; under a custom `CLAUDE_CONFIG_DIR` they would be a false "present".
 - The package threshold (0.35) is the value in use, so the owner's install is exact with no kept clash.
+
+### Hooks
+- Test a hook against a captured real input from a long-lived session, not a hand-built one: three
+  2.1.2 walks failed on inputs the unit tests never had (editor tag blocks, moved `cwd`, pruned state).
+- `session_title` is set for any custom title, a hook's included; only a state file tells the owner's
+  rename from the hook's own earlier name.
+- A UserPromptSubmit `prompt` can start with editor-added blocks (`<browser_instruction>…`) before the
+  typed text; match after skipping them.
+- A session's `cwd` is not the project root once it has `cd`'d; a hook needing the records walks up to
+  PLAN.md.
+- `context-handoff-stop.js` deletes top-level files in `~/.claude/state` older than 7 days; state that
+  must outlive a long break lives in a subfolder.
+- Under Git Bash on Windows a POSIX `cwd` (`/d/...`) is unreadable by Node; hand tests use `pwd -W`.
 
 ### Tooling
 - `node --test tests/` fails on Node 24 (the dir is read as a module); use `node --test "tests/*.test.js"`.

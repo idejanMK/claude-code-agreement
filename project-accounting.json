@@ -266,7 +266,34 @@
           "est_usd": 2.35
         }
       }
+    },
+    {
+      "session_id": "9b9c558d-8d45-45bb-9a6d-252d92d6361a",
+      "active_hours": 0.02,
+      "date": "2026-12-10",
+      "started": "2026-12-10T13:12:15.087Z",
+      "last_activity": "2026-12-10T13:13:27.469Z",
+      "branches": [
+        "feature/2.1-session-naming"
+      ],
+      "turns": 13,
+      "subagent_transcripts": 0,
+      "tokens_total": 988047,
+      "est_usd": 0.78,
+      "est_usd_main": 0.78,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-opus-5-5": {
+          "turns": 13,
+          "input": 28,
+          "cache_write": 56777,
+          "cache_read": 924169,
+          "output": 7073,
+          "est_usd": 0.78
+        }
+      }
     }
   ],
-  "total_est_usd": 25.91
+  "total_est_usd": 26.69
 }

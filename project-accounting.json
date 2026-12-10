@@ -269,41 +269,68 @@
     },
     {
       "session_id": "9b9c558d-8d45-45bb-9a6d-252d92d6361a",
-      "active_hours": 1.11,
+      "active_hours": 1.12,
       "date": "2026-12-10",
       "started": "2026-12-10T13:12:15.087Z",
-      "last_activity": "2026-12-10T23:06:37.446Z",
+      "last_activity": "2026-12-10T23:07:25.959Z",
       "branches": [
         "feature/2.1-session-naming",
         "main",
         "feature/2.2-no-lost-work"
       ],
-      "turns": 86,
+      "turns": 92,
       "subagent_transcripts": 3,
-      "tokens_total": 9816690,
-      "est_usd": 5.03,
-      "est_usd_main": 4.86,
-      "est_usd_subagents": 0.18,
+      "tokens_total": 10708240,
+      "est_usd": 5.4,
+      "est_usd_main": 5.2,
+      "est_usd_subagents": 0.2,
       "unpriced_models": [],
       "models": {
         "claude-opus-5-5": {
-          "turns": 77,
-          "input": 176,
-          "cache_write": 233396,
-          "cache_read": 9367721,
-          "output": 55900,
-          "est_usd": 4.86
+          "turns": 82,
+          "input": 188,
+          "cache_write": 241962,
+          "cache_read": 10228638,
+          "output": 60891,
+          "est_usd": 5.2
         },
         "claude-sonnet-5-5": {
-          "turns": 9,
-          "input": 18,
-          "cache_write": 48390,
-          "cache_read": 106704,
-          "output": 4385,
-          "est_usd": 0.18
+          "turns": 10,
+          "input": 20,
+          "cache_write": 53792,
+          "cache_read": 117742,
+          "output": 5007,
+          "est_usd": 0.2
+        }
+      }
+    },
+    {
+      "session_id": "4b1494c0-6963-4d75-98a4-bf0b10c356c6",
+      "active_hours": 0,
+      "date": "2026-12-10",
+      "started": "2026-12-10T23:08:39.427Z",
+      "last_activity": "2026-12-10T23:08:42.140Z",
+      "branches": [
+        "feature/2.2-no-lost-work"
+      ],
+      "turns": 1,
+      "subagent_transcripts": 0,
+      "tokens_total": 64241,
+      "est_usd": 0.32,
+      "est_usd_main": 0.32,
+      "est_usd_subagents": 0,
+      "unpriced_models": [],
+      "models": {
+        "claude-opus-5-5": {
+          "turns": 1,
+          "input": 2,
+          "cache_write": 38269,
+          "cache_read": 25614,
+          "output": 356,
+          "est_usd": 0.32
         }
       }
     }
   ],
-  "total_est_usd": 30.94
+  "total_est_usd": 31.63
 }

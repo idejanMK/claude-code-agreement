@@ -6,8 +6,8 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 ## At a glance
 
 - **Branch:** `feature/2.2-no-lost-work`
-- **Now:** 2.2 open — all built and installed; every line checked but 2.2.4 (1)
-- **Your turn:** 2.2.4 (1): open a second session here while one is open, type `hi`, accept the worktree offer
+- **Now:** 2.2 open — every verify line checked; ready to close
+- **Your turn:** `/close-phase`
 - **Blocked on:** —
 
 ## Open phase

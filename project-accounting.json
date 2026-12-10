@@ -269,31 +269,32 @@
     },
     {
       "session_id": "9b9c558d-8d45-45bb-9a6d-252d92d6361a",
-      "active_hours": 0.02,
+      "active_hours": 0.51,
       "date": "2026-12-10",
       "started": "2026-12-10T13:12:15.087Z",
-      "last_activity": "2026-12-10T13:13:27.469Z",
+      "last_activity": "2026-12-10T14:22:17.069Z",
       "branches": [
-        "feature/2.1-session-naming"
+        "feature/2.1-session-naming",
+        "main"
       ],
-      "turns": 13,
+      "turns": 20,
       "subagent_transcripts": 0,
-      "tokens_total": 988047,
-      "est_usd": 0.78,
-      "est_usd_main": 0.78,
+      "tokens_total": 1611932,
+      "est_usd": 1.09,
+      "est_usd_main": 1.09,
       "est_usd_subagents": 0,
       "unpriced_models": [],
       "models": {
         "claude-opus-5-5": {
-          "turns": 13,
-          "input": 28,
-          "cache_write": 56777,
-          "cache_read": 924169,
-          "output": 7073,
-          "est_usd": 0.78
+          "turns": 20,
+          "input": 48,
+          "cache_write": 69873,
+          "cache_read": 1530661,
+          "output": 11350,
+          "est_usd": 1.09
         }
       }
     }
   ],
-  "total_est_usd": 26.69
+  "total_est_usd": 27
 }

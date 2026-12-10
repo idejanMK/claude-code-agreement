@@ -42,7 +42,8 @@ updated → atomic commit → push → next. At closure: full gate → gate 2 �
   takes longer and returns thinner tests. Anything bigger, any long edit→test→edit loop, any web
   research → delegate: the bulk work is 4-14x cheaper on Sonnet and stays out of my context.
 - **Context is money.** Each turn re-reads the whole context, and a turn after an hour idle
-  re-writes it at full price. When the handoff hook fires I write HANDOFF.md and recommend `/clear`.
+  re-writes it at full price. When the handoff hook fires I commit and push the finished work,
+  then write HANDOFF.md and recommend `/clear`.
   After a long break on a large context I recommend a fresh session before doing anything else.
 - **Independence.** The test author never reads the implementation. FULL: the verifier never sees
   the diff. Code I write is reviewed by the `reviewer` agent before I accept it.

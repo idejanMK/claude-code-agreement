@@ -189,7 +189,8 @@ function main() {
     ? `Up from ~${Math.round(lastPct)}% at the last handoff. `
     : "";
   const close = urgent
-    ? `Then tell the user context is at ~${pctStr}% and STOP: do not start another task, ` +
+    ? `Then tell the user context is at ~${pctStr}% and STOP (the commit and handoff above ` +
+      `are part of this turn): do not start another task, ` +
       `another agent, or another edit in this session. If nobody is at the keyboard (an ` +
       `unattended "/goal"-style run), end the turn here rather than continuing -- the next ` +
       `session resumes from HANDOFF.md. Say plainly that you are stopping for context, not ` +
@@ -201,7 +202,9 @@ function main() {
       decision: "block",
       reason:
         `Context is ~${pctStr}% full. ${climbed}` +
-        `Write (overwrite if present) HANDOFF.md in the project root (cwd) with these sections: ` +
+        `First commit and push the work this session finished (finished and checked work only; ` +
+        `name anything mid-flight in the handoff instead). HANDOFF.md itself is not committed. ` +
+        `Then write (overwrite if present) HANDOFF.md in the project root (cwd) with these sections: ` +
         `Current task & status (what was being done, what's finished, what's mid-flight); ` +
         `Key decisions made this session (with reasons); Files created/modified; ` +
         `Next steps (concrete, ordered); Gotchas / open questions; ` +

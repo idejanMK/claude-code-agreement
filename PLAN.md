@@ -5,13 +5,13 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 
 ## At a glance
 
-- **Branch:** `feature/3.1-complete-package`
-- **Now:** 3.1 open; building 3.1.1–3.1.4 on my own (D20)
+- **Branch:** `main`
+- **Now:** M1, M2 and M3 closed; backlog left: B1 (private, D7), B4 (waits on Claude Code)
 - **Your turn:** —
 - **Blocked on:** —
 
 ## Open phase
 
-- **Phase file:** [3.1 — Complete package](records/phases/3.1.md)
+- **Phase file:** none
 - **Next proposed:** —
-- **Previous closed:** [2.2 — Sessions without lost work](records/phases/2.2.md)
+- **Previous closed:** [3.1 — Complete package](records/phases/3.1.md)

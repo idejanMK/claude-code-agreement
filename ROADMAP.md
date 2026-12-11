@@ -9,7 +9,7 @@ Grammar: `~/.claude/rules/records.md`. Hot state: `PLAN.md`. The open phase: `re
 |---|---|---|
 | M1 | Installable package | closed 2026-11-22 |
 | M2 | Working in many sessions | closed 2026-12-11 |
-| M3 | Complete package | open |
+| M3 | Complete package | closed 2026-12-11 |
 
 ## M3 — Complete package
 
@@ -17,7 +17,7 @@ A stranger can install, use, verify in a real browser and remove the package wit
 
 | Phase | Name | Status | File |
 |---|---|---|---|
-| 3.1 | Complete package | open since 2026-12-11 | [3.1](records/phases/3.1.md) |
+| 3.1 | Complete package | closed 2026-12-11 · ~$10.07 (1 session) | [3.1](records/phases/3.1.md) |
 
 ## M1 — Installable package
 
@@ -233,6 +233,8 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - Under Git Bash on Windows a POSIX `cwd` (`/d/...`) is unreadable by Node; hand tests use `pwd -W`.
 
 ### Tooling
+- This machine has no Python or uv (`python` is the Store stub); browser checks run on Node
+  Playwright from an npm-installed scratch folder (`verify-ui`).
 - `/close-phase` gate 4's "this closing session not counted" assumes a separate closing session; when
   the phase ran in that same session, count its row up to the closing commit and say so (D19).
 - `node --test tests/` fails on Node 24 (the dir is read as a module); use `node --test "tests/*.test.js"`.

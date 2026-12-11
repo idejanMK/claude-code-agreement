@@ -9,6 +9,15 @@ Grammar: `~/.claude/rules/records.md`. Hot state: `PLAN.md`. The open phase: `re
 |---|---|---|
 | M1 | Installable package | closed 2026-11-22 |
 | M2 | Working in many sessions | closed 2026-12-11 |
+| M3 | Complete package | closed 2026-12-11 |
+
+## M3 — Complete package
+
+A stranger can install, use, verify in a real browser and remove the package without reading its code.
+
+| Phase | Name | Status | File |
+|---|---|---|---|
+| 3.1 | Complete package | closed 2026-12-11 · ~$10.07 (1 session) | [3.1](records/phases/3.1.md) |
 
 ## M1 — Installable package
 
@@ -35,13 +44,20 @@ work, cost rows or the truth of the docs when it ends, hands off or shares the p
 ## Decisions
 
 ### Index by topic
-- **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16, D17
+- **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16, D17, D20
 - **Cost ledger:** D18, D19
 - **Install and check:** D2, D4, D6, D8
 - **Records and housekeeping:** D9, D10, D12
 - **Privacy:** D11
 
 ### Log (newest first)
+
+#### D20 — The owner can delegate gate 1 for small, already-discussed items
+2026-12-11 — The owner: "I do not find necessary to do all of this steps for simple small and already
+discussed issues" and asked for B2 and B3 to be finished alone. So when the owner hands over such
+items, the orchestrator writes the verify lines, records them "approved by the orchestrator, delegated
+by the owner", builds, checks each line once with evidence, closes and merges. Still the owner's: new
+direction, dropped behaviour, heavy or sensitive dependencies, anything touching their accounts (B1).
 
 #### D19 — Accounting is a reference estimate: it never costs effort or blocks work
 2026-12-10 — The owner at 2.2's gate 1: the cost ledger "is just an estimate and just for some kind of
@@ -189,8 +205,8 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 
 - B4 (2026-11-22) Revisit plugin packaging if plugins gain rules, statusLine or settings support.
 - B3 (2026-11-22) Ship a generic headless-browser verify skill: the agreement says "drive the real flow
-  in the headless browser" but the package ships none.
-- B2 (2026-11-22) Uninstall mode reading the same file list as check.
+  in the headless browser" but the package ships none. → 3.1.2
+- B2 (2026-11-22) Uninstall mode reading the same file list as check. → 3.1.1
 - B1 (2026-11-22) Optional board add-on: generalise board-sync and board-contract (owner and project
   as settings), off by default.
 
@@ -217,6 +233,8 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - Under Git Bash on Windows a POSIX `cwd` (`/d/...`) is unreadable by Node; hand tests use `pwd -W`.
 
 ### Tooling
+- This machine has no Python or uv (`python` is the Store stub); browser checks run on Node
+  Playwright from an npm-installed scratch folder (`verify-ui`).
 - `/close-phase` gate 4's "this closing session not counted" assumes a separate closing session; when
   the phase ran in that same session, count its row up to the closing commit and say so (D19).
 - `node --test tests/` fails on Node 24 (the dir is read as a module); use `node --test "tests/*.test.js"`.

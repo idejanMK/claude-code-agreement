@@ -6,7 +6,7 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 ## At a glance
 
 - **Branch:** `main`
-- **Now:** M1 and M2 closed; next: pick one (backlog B1–B4; B3 recommended)
+- **Now:** M1, M2 and M3 closed; backlog left: B1 (private, D7), B4 (waits on Claude Code)
 - **Your turn:** —
 - **Blocked on:** —
 
@@ -14,4 +14,4 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 
 - **Phase file:** none
 - **Next proposed:** —
-- **Previous closed:** [2.2 — Sessions without lost work](records/phases/2.2.md)
+- **Previous closed:** [3.1 — Complete package](records/phases/3.1.md)

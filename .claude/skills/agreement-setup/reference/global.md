@@ -6,7 +6,7 @@
 | `agents/*.md` | `agents/` | Four subagent briefs: `implementer`, `reviewer`, `test-author`, `note-taker`. The orchestrator delegates to them by name. |
 | `hooks/*.js`, `hooks/statusline.sh` | `hooks/` | The automation; see `hooks.md`. |
 | `rules/records.md` | `rules/` | The records grammar; loads whenever a record file is touched. The one home for every record file's shape and upkeep. |
-| `skills/<name>/SKILL.md` | `skills/` | Procedures: `interview`, `open-phase`, `close-phase`, `note`, `triage`, `new-project`. |
+| `skills/<name>/SKILL.md` | `skills/` | Procedures: `interview`, `open-phase`, `close-phase`, `note`, `triage`, `new-project`; and `verify-ui`, headless browser checks (`template.mjs`). |
 | `mods/records/` | `mods/` | The records mod (a local plugin); see `mods.md`. |
 | `templates/records/` | `templates/` | The record templates `/new-project` scaffolds from; see `documentation-files.md`. |
 

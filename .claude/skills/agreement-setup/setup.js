@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Installs the agreement package into a Claude config dir without clobbering what is there.
-// Usage: node setup.js <plan|apply|check> [--take-ours a,b,c] [--config-dir DIR] [--json]
+// Usage: node setup.js <plan|apply|check|uninstall> [--take-ours a,b,c] [--config-dir DIR] [--json]
 "use strict";
 const fs = require("node:fs");
 const os = require("node:os");
@@ -163,6 +163,87 @@ function applyFiles(plan, opts = {}) {
   return { written, kept };
 }
 
+// Uninstall: remove only what still equals ours; anything the user changed is kept and named.
+function uninstallSettings(existing, snippet, dir) {
+  const settings = clone(existing);
+  const ours = renderDeep(snippet, dir);
+  const removed = [], kept = [];
+  const dropIfEmpty = (obj, key) => {
+    const v = obj[key];
+    if ((Array.isArray(v) && !v.length) || (isObj(v) && !Object.keys(v).length)) delete obj[key];
+  };
+
+  for (const [name, val] of Object.entries(ours.env || {})) {
+    if (!isObj(settings.env) || !(name in settings.env)) continue;
+    if (settings.env[name] === val) { delete settings.env[name]; removed.push(`env.${name}`); } else kept.push(`env.${name}`);
+  }
+  if (isObj(settings.env)) dropIfEmpty(settings, "env");
+
+  if (ours.statusLine && settings.statusLine) {
+    const t = settings.statusLine, o = ours.statusLine;
+    if (t.type === o.type && commandKey(t.command || "", dir) === commandKey(o.command, dir)) {
+      delete settings.statusLine; removed.push("statusLine");
+    } else if (scriptName(t.command || "") === scriptName(o.command)) kept.push("statusLine");
+  }
+
+  for (const [event, entries] of Object.entries(ours.hooks || {})) {
+    const list = isObj(settings.hooks) && settings.hooks[event];
+    if (!Array.isArray(list)) continue;
+    const touched = new Set();
+    for (const entry of entries) {
+      for (const h of entry.hooks) {
+        const base = scriptName(h.command), ourKey = commandKey(h.command, dir);
+        const key = `hooks.${event}.${base || ourKey}`;
+        let hit = false;
+        for (const e of list) {
+          if (matcherOf(e) !== matcherOf(entry) || !Array.isArray(e.hooks)) continue;
+          const i = e.hooks.findIndex((x) => commandKey(x.command || "", dir) === ourKey);
+          if (i >= 0) { e.hooks.splice(i, 1); touched.add(e); hit = true; break; }
+        }
+        if (hit) removed.push(key);
+        else if (base && list.some((e) => (e.hooks || []).some((x) => scriptName(x.command || "") === base))) kept.push(key);
+      }
+    }
+    if (!touched.size) continue;
+    settings.hooks[event] = list.filter((e) => !(touched.has(e) && !e.hooks.length));
+    dropIfEmpty(settings.hooks, event);
+  }
+  if (isObj(settings.hooks)) dropIfEmpty(settings, "hooks");
+
+  for (const [name, val] of Object.entries(ours.extraKnownMarketplaces || {})) {
+    const t = isObj(settings.extraKnownMarketplaces) && settings.extraKnownMarketplaces[name];
+    if (!t) continue;
+    const eq = t.source && t.source.source === val.source.source &&
+      commandKey(t.source.path || "", dir) === commandKey(val.source.path, dir);
+    if (eq) { delete settings.extraKnownMarketplaces[name]; removed.push(`extraKnownMarketplaces.${name}`); }
+    else kept.push(`extraKnownMarketplaces.${name}`);
+  }
+  if (isObj(settings.extraKnownMarketplaces)) dropIfEmpty(settings, "extraKnownMarketplaces");
+
+  for (const id of Object.keys(ours.enabledPlugins || {})) {
+    if (!isObj(settings.enabledPlugins) || !(id in settings.enabledPlugins)) continue;
+    // A plugin of ours is removed whatever its on/off state: the files it points at go too.
+    delete settings.enabledPlugins[id]; removed.push(`enabledPlugins.${id}`);
+  }
+  if (isObj(settings.enabledPlugins)) dropIfEmpty(settings, "enabledPlugins");
+
+  return { settings, removed, kept };
+}
+
+function uninstallFiles(plan) {
+  const removed = [], kept = plan.differ.map((i) => i.rel);
+  for (const i of plan.same) {
+    fs.rmSync(i.to, { force: true });
+    removed.push(i.rel);
+    // Remove the folders this emptied, never the config dir itself.
+    const root = path.resolve(i.to, ...i.rel.split("/").map(() => ".."));
+    for (let d = path.dirname(path.resolve(i.to)); d !== root && d.startsWith(root); d = path.dirname(d)) {
+      try { if (fs.readdirSync(d).length) break; fs.rmdirSync(d); } catch { break; }
+    }
+  }
+  return { removed, kept };
+}
+
 // ---- CLI ----
 function parseArgs(argv) {
   const a = { cmd: argv[0], takeOurs: [], json: false, dir: configDir() };
@@ -175,14 +256,21 @@ function parseArgs(argv) {
 }
 
 const stamp = () => new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
+// Two runs in one second must not overwrite the first backup.
+function backupName(p) {
+  const base = `${p}.bak-${stamp()}`;
+  let name = base;
+  for (let n = 2; fs.existsSync(name); n++) name = `${base}-${n}`;
+  return name;
+}
 const list = (title, items) => { if (items.length) console.log(`${title}:\n${items.map((x) => "  " + x).join("\n")}`); };
 const rels = (items) => items.map((i) => i.rel);
 const fmt = (c) => `${c.key}: ${JSON.stringify(c.theirs)} -> ${JSON.stringify(c.ours)}`;
 
 function main() {
   const a = parseArgs(process.argv.slice(2));
-  if (!["plan", "apply", "check"].includes(a.cmd)) {
-    console.error("usage: node setup.js <plan|apply|check> [--take-ours a,b,c] [--config-dir DIR] [--json]");
+  if (!["plan", "apply", "check", "uninstall"].includes(a.cmd)) {
+    console.error("usage: node setup.js <plan|apply|check|uninstall> [--take-ours a,b,c] [--config-dir DIR] [--json]");
     process.exit(2);
   }
   const packageDir = path.resolve(__dirname, "../../../package");
@@ -238,6 +326,26 @@ function main() {
     process.exit(1);
   }
 
+  if (a.cmd === "uninstall") {
+    const u = uninstallSettings(existing, snippet, a.dir);
+    let backup = null;
+    if (hasSettings && JSON.stringify(u.settings) !== JSON.stringify(existing)) {
+      backup = backupName(settingsPath);
+      fs.copyFileSync(settingsPath, backup);
+      const tmp = `${settingsPath}.tmp-${process.pid}`;
+      fs.writeFileSync(tmp, JSON.stringify(u.settings, null, 2) + "\n");
+      fs.renameSync(tmp, settingsPath);
+    }
+    const files = uninstallFiles(plan);
+    list("files removed", files.removed);
+    list("files kept (you changed them; delete by hand if unwanted)", files.kept);
+    list("settings removed", u.removed);
+    list("settings kept (you changed them)", u.kept);
+    if (backup) console.log(`backup: ${backup}`);
+    if (!files.removed.length && !u.removed.length) console.log("nothing left to remove");
+    return;
+  }
+
   // A --take-ours name that matches no clash is a typo: refuse before any write.
   const known = new Set([...rels(plan.differ), ...mergeSettings(existing, snippet, a.dir).clashes.map((c) => c.key)]);
   const unknown = a.takeOurs.filter((k) => !known.has(k));
@@ -249,7 +357,7 @@ function main() {
   let backup = null;
   const settingsChange = JSON.stringify(merged.settings) !== JSON.stringify(existing);
   fs.mkdirSync(a.dir, { recursive: true });
-  if (settingsChange && hasSettings) { backup = `${settingsPath}.bak-${stamp()}`; fs.copyFileSync(settingsPath, backup); }
+  if (settingsChange && hasSettings) { backup = backupName(settingsPath); fs.copyFileSync(settingsPath, backup); }
   const files = applyFiles(plan, { takeOurs: a.takeOurs });
   if (settingsChange) {
     const tmp = `${settingsPath}.tmp-${process.pid}`;
@@ -263,6 +371,6 @@ function main() {
   if (backup) console.log(`backup: ${backup}`);
 }
 
-module.exports = { normalizeText, sameContent, configDir, render, commandKey, mergeSettings, checkSettings, planFiles, applyFiles };
+module.exports = { normalizeText, sameContent, configDir, render, commandKey, mergeSettings, checkSettings, planFiles, applyFiles, uninstallSettings, uninstallFiles };
 
 if (require.main === module) main();

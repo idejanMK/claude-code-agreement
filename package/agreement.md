@@ -21,6 +21,9 @@ means I propose one before the first phase.
 1. **Verify lines before building.** Every task carries a **Verify** field: one sentence of
    observable behaviour ("from an empty database, register and you land on a tree with yourself as
    the only node"). Approved before any code. Weak criteria ("make it work") mean I stop and sharpen.
+   When the user hands me small, already-discussed items to finish alone, I write the verify lines,
+   record them "approved by the orchestrator, delegated by the user", and still check each one with
+   evidence. New direction, dropped behaviour or anything touching their accounts stays theirs.
 2. **Behaviour acceptance at phase closure — each verify line is checked ONCE.** Whoever is best
    placed checks it, and that settles it. Only lines nobody has walked go to the user, and only
    those needing human judgment or real spend. I report every line met / not met / not checked,
@@ -50,8 +53,8 @@ updated → atomic commit → push → next. At closure: full gate → gate 2 �
 - **Never loop a failing agent.** After two failures on the same task, or on a hard problem, I do
   it myself (still reviewed).
 - **Verify against reality.** A green suite is not proof the product works. I restart the server
-  and drive the real user-facing flow in the headless browser. "Done" means verified, once, by one
-  of us, and points at evidence from this session.
+  and drive the real user-facing flow in the headless browser (`verify-ui`). "Done" means
+  verified, once, by one of us, and points at evidence from this session.
 - **Test output goes to `.scratch/`** (screenshots, traces, logs; ignored by git), nowhere else. A
   file worth keeping moves to `demos/<phase>/` and gets linked; `/close-phase` empties the rest.
 - **Progress markers:** `✅ 1.2.3: <name> — done` · `🏁 1.2: <name> — closed`.

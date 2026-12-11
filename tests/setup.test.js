@@ -206,3 +206,51 @@ test("applyFiles overwrites a differ item listed in takeOurs", () => {
   assert.deepEqual(r.kept, []);
   assert.equal(fs.readFileSync(path.join(dir, "hooks/keep.js"), "utf8"), "ours\n");
 });
+
+// ---- uninstall (3.1.1): removes only what still matches the package ----
+test("uninstallSettings after a full merge leaves only the user's own entries", () => {
+  const own = {
+    model: "x", env: { MINE: "1" },
+    hooks: { Stop: [{ hooks: [{ type: "command", command: "powershell beep" }] }] },
+  };
+  const installed = S.mergeSettings(own, SNIP, DIR).settings;
+  const r = S.uninstallSettings(installed, SNIP, DIR);
+  assert.deepEqual(r.settings, own);
+  assert.deepEqual(r.kept, []);
+  assert.ok(r.removed.includes("hooks.Stop.session-cost-stop.js"));
+  assert.ok(r.removed.includes("statusLine"));
+  assert.ok(r.removed.includes("enabledPlugins.records@records-mods"));
+});
+test("uninstallSettings into a config with nothing of ours: empty containers are not created", () => {
+  const r = S.uninstallSettings({ model: "x" }, SNIP, DIR);
+  assert.deepEqual(r.settings, { model: "x" });
+  assert.deepEqual(r.removed, []);
+});
+test("uninstallSettings keeps and names entries the user changed", () => {
+  const s = S.mergeSettings({}, SNIP, DIR).settings;
+  s.env.CLAUDE_CONTEXT_HANDOFF_THRESHOLD = "0.5";
+  s.hooks.SessionStart[0].hooks[0].command += " --mine";
+  const r = S.uninstallSettings(s, SNIP, DIR);
+  assert.ok(r.kept.includes("env.CLAUDE_CONTEXT_HANDOFF_THRESHOLD"));
+  assert.ok(r.kept.includes("hooks.SessionStart.boot-brief.js"));
+  assert.equal(r.settings.env.CLAUDE_CONTEXT_HANDOFF_THRESHOLD, "0.5");
+  assert.equal(r.settings.hooks.SessionStart[0].hooks.length, 1);
+  assert.ok(!("statusLine" in r.settings));
+});
+test("uninstallSettings does not mutate its input", () => {
+  const s = S.mergeSettings({}, SNIP, DIR).settings;
+  const before = JSON.stringify(s);
+  S.uninstallSettings(s, SNIP, DIR);
+  assert.equal(JSON.stringify(s), before);
+});
+test("uninstallFiles deletes same files, keeps changed ones, removes emptied dirs only", () => {
+  const { pkg, dir, manifest } = fixture();
+  put(dir, "hooks/user-own.js", "mine\n");
+  S.applyFiles(S.planFiles(pkg, manifest, dir), {});
+  const r = S.uninstallFiles(S.planFiles(pkg, manifest, dir));
+  assert.deepEqual(r.removed.slice().sort(), ["CLAUDE.md", "hooks/.hidden", "hooks/sub/new.js"]);
+  assert.deepEqual(r.kept, ["hooks/keep.js"]);
+  assert.ok(!fs.existsSync(path.join(dir, "hooks/sub")));
+  assert.ok(fs.existsSync(path.join(dir, "hooks/user-own.js")));
+  assert.ok(fs.existsSync(dir));
+});

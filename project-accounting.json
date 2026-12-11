@@ -269,30 +269,30 @@
     },
     {
       "session_id": "9b9c558d-8d45-45bb-9a6d-252d92d6361a",
-      "active_hours": 1.45,
+      "active_hours": 1.5,
       "date": "2026-12-10",
       "started": "2026-12-10T13:12:15.087Z",
-      "last_activity": "2026-12-11T08:15:42.401Z",
+      "last_activity": "2026-12-11T08:18:32.896Z",
       "branches": [
         "feature/2.1-session-naming",
         "main",
         "feature/2.2-no-lost-work"
       ],
-      "turns": 105,
+      "turns": 114,
       "subagent_transcripts": 4,
-      "tokens_total": 13137715,
-      "est_usd": 7.47,
-      "est_usd_main": 7.28,
-      "est_usd_subagents": 0.2,
+      "tokens_total": 14240318,
+      "est_usd": 7.71,
+      "est_usd_main": 7.5,
+      "est_usd_subagents": 0.21,
       "unpriced_models": [],
       "models": {
         "claude-opus-5-5": {
-          "turns": 95,
-          "input": 218,
-          "cache_write": 423828,
-          "cache_read": 12467501,
-          "output": 69607,
-          "est_usd": 7.28
+          "turns": 99,
+          "input": 230,
+          "cache_write": 428119,
+          "cache_read": 13265618,
+          "output": 71219,
+          "est_usd": 7.5
         },
         "claude-sonnet-5-5": {
           "turns": 10,
@@ -301,6 +301,14 @@
           "cache_read": 117742,
           "output": 5007,
           "est_usd": 0.2
+        },
+        "claude-haiku-5-5": {
+          "turns": 5,
+          "input": 10,
+          "cache_write": 76040,
+          "cache_read": 216573,
+          "output": 5948,
+          "est_usd": 0.01
         }
       }
     },
@@ -332,5 +340,5 @@
       }
     }
   ],
-  "total_est_usd": 33.7
+  "total_est_usd": 33.94
 }

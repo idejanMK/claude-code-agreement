@@ -5,9 +5,9 @@ lives in the phase file. The boot brief prints "At a glance" at every session st
 
 ## At a glance
 
-- **Branch:** `feature/2.2-no-lost-work`
-- **Now:** 2.2 closed; next: pick one (backlog B2–B4, or close M2)
-- **Your turn:** approve the merge of `feature/2.2-no-lost-work` into main
+- **Branch:** `main`
+- **Now:** M1 and M2 closed; next: pick one (backlog B1–B4; B3 recommended)
+- **Your turn:** —
 - **Blocked on:** —
 
 ## Open phase

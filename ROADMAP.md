@@ -8,7 +8,7 @@ Grammar: `~/.claude/rules/records.md`. Hot state: `PLAN.md`. The open phase: `re
 | ID | Name | Status |
 |---|---|---|
 | M1 | Installable package | closed 2026-11-22 |
-| M2 | Working in many sessions | open |
+| M2 | Working in many sessions | closed 2026-12-11 |
 
 ## M1 — Installable package
 

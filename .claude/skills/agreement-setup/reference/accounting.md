@@ -11,7 +11,9 @@ ledger is committed with the project. The figure is an estimate of API-equivalen
 
 **Nobody edits a figure by hand.** A wrong or missing total is rebuilt from the transcripts:
 `node ~/.claude/hooks/session-cost-stop.js --backfill` in the project root. The orchestrator sums the
-phase's rows at closure into the phase file ("cost: ~$X (N sessions)").
+phase's rows at closure into the phase file ("cost: ~$X (N sessions; this closing session not
+counted)"). It is a reference estimate: a ledger merge conflict keeps either side, and the row
+written after a phase merge rides uncommitted into the next branch, never onto main.
 
 **Beside it:** `project-accounting.html` (rendered by `cost-html.js` on every stop; ignore it in git
 or commit it, your call) and the cross-project report `node ~/.claude/hooks/cost-report.js`

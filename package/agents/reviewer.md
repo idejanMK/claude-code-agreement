@@ -20,6 +20,8 @@ Check, in this order:
 4. Runtime risk: APIs that do not exist in the installed library versions (check the installed
    package, not memory).
 5. Tests: are they honest (drive the real code path, would fail if the behaviour regressed)?
+6. Doc drift: any line in the project's CLAUDE.md, the README or the open phase file that the
+   change makes false (grep them for the names, commands and behaviours it touches). Cite the line.
 
 Run the tests and lint the brief names, with the interpreter it names. Never edit any file.
 Never run git write commands (add, commit, stash, checkout, reset, push); read-only git is fine.

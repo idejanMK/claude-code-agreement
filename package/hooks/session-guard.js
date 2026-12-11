@@ -7,7 +7,7 @@
 //   (b) another session is mid-turn and its last write went to the same
 //       checkout (first writer wins; a session that only reads never blocks),
 //   (c) this session parked its handoff this turn (only HANDOFF.md edits and
-//       Bash stay open, so the handoff can still be committed).
+//       Bash stay open, so the session's work can still be committed).
 // Limit: shell file writes (>, sed -i, python) are not parsed; only git writes are.
 // Wiring (settings.json): node session-guard.js <start|prompt|pre|post|stop|end>
 // State: ~/.claude/state/sessions/<session_id>.json, one file per session.
@@ -245,7 +245,7 @@ const handlers = {
     if (rec.parked && ((target && isFile && !handoff) || isAgent)) {
       reason =
         "Session guard: the handoff is written, so this session is parked. Commit and push the " +
-        "handoff if needed, then end the turn. Start no new edit or agent (user rule: the handoff " +
+        "session's finished work if it is not committed yet (not HANDOFF.md), then end the turn. Start no new edit or agent (user rule: the handoff " +
         "is the last act). It reopens on the user's next message.";
     } else if (isFile && closedPhaseFile(input)) {
       reason =

@@ -23,21 +23,52 @@ and can check that the install is exact.
 ## M2 — Working in many sessions
 
 The owner runs several sessions at once, across projects and from the Remote Control list. Each one says
-what it is working on without being asked: the ID and the heading from the records.
+what it is working on without being asked: the ID and the heading from the records. No session loses
+work, cost rows or the truth of the docs when it ends, hands off or shares the project with another
+(widened 2026-12-10 with 2.2).
 
 | Phase | Name | Status | File |
 |---|---|---|---|
+| 2.2 | Sessions without lost work | closed 2026-12-11 · ~$5.96 (2 sessions) | [2.2](records/phases/2.2.md) |
 | 2.1 | Session naming | closed 2026-12-10 · ~$9.66 (2 sessions) | [2.1](records/phases/2.1.md) |
 
 ## Decisions
 
 ### Index by topic
-- **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16
+- **Process and scope:** D1, D3, D5, D7, D13, D14, D15, D16, D17
+- **Cost ledger:** D18, D19
 - **Install and check:** D2, D4, D6, D8
 - **Records and housekeeping:** D9, D10, D12
 - **Privacy:** D11
 
 ### Log (newest first)
+
+#### D19 — Accounting is a reference estimate: it never costs effort or blocks work
+2026-12-10 — The owner at 2.2's gate 1: the cost ledger "is just an estimate and just for some kind of
+reference"; when it causes a problem, take the simplest way out that keeps the real work moving, and
+spend no build effort on it. So 2.2.2 (the root walk and the `--merge-ledger` mode) is dropped, and a
+ledger merge conflict is settled by keeping either side. Accepted: rows from a session that changed
+folder, or from the losing side of a conflict, may be missing. Replaces D18's merge mode; D18's
+"commit the ledger before the merge" stays, as it costs one command.
+
+#### D18 — The cost ledger merges by a command, not a git driver
+2026-12-10 — Two worktrees each add rows to `project-accounting.json` and conflict at merge (B6), and
+the row written after the last commit blocks a branch switch (B9). Chosen (orchestrator's call; the
+owner left it to me): the cost hook gains a `--merge-ledger` mode run on the rare conflict, and
+`/close-phase` commits the ledger before its merge; the row left on main rides into the next branch.
+Rejected: a git merge driver (setup would write the owner's global git config; kept as the upgrade if
+conflicts prove frequent), all worktrees writing the main checkout's ledger (rows land on unrelated
+branches, phase sums break), the ledger out of git, one file per session, one row per line with git's
+`union` merge (each changes the ledger's shape in every project). Also from 2.2's premises: the hook
+finds the project root by walking up, as its folder-moved rows were silently dropped; a closure's cost
+leaves out the closing session and says so; no hook ever commits.
+
+#### D17 — A second session is offered a worktree in the first message
+2026-12-10 — When the boot brief lists another session in this checkout active within the last hour,
+the orchestrator's first message offers a worktree and makes one on yes. Chosen by the owner over a
+block on the first prompt (friction, D15) and an automatic worktree (surprising; the ledger and local
+settings do not follow). Accepted cost: it fires when the other session is the one just left, and the
+owner says no.
 
 #### D16 — No map-keeping agent; doc drift is caught by the reviewer
 2026-12-10 — The owner asked whether a cheap (Haiku) agent should keep a codebase map and the docs
@@ -143,16 +174,18 @@ files: no names, paths, emails or server details.
 
 Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `✗ reason`. Newest first.
 
+- B9 (2026-12-10) The cost hook writes after every reply, so at a phase merge the ledger has a row newer
+  than the closing commit and `git checkout main` refuses; it was committed by hand at 2.1's merge. → 2.2
 - B8 (2026-12-10) The reviewer flags any line in CLAUDE.md, the README or the phase file that the
-  change under review makes false (doc drift caught where it is made; D16).
+  change under review makes false (doc drift caught where it is made; D16). → 2.2.5
 - B7 (2026-12-10) Coding rule: edits go through the Edit tool, not regex or sed scripts; on Windows
-  they lose escapes and skip CRLF files silently (seen in the usage report and in 2.1.2 here).
+  they lose escapes and skip CRLF files silently (seen in the usage report and in 2.1.2 here). → 2.2.5
 - B6 (2026-12-10) Offer a worktree at session start when the boot brief lists another session active
   in this checkout within the last hour; older ones are listed only. Open: two worktrees each write
-  `project-accounting.json`, a merge conflict to solve first. The rule existed; nothing made it act.
+  `project-accounting.json`, a merge conflict to solve first. The rule existed; nothing made it act. → 2.2.4
 - B5 (2026-12-10) Commit before handoff: the handoff hook's block reason never says commit, and the
   guard's parked message says "commit the handoff", a gitignored file. Fix both messages and the
-  agreement's "Context is money" line. Reviewed work sat uncommitted in two sessions (usage report).
+  agreement's "Context is money" line. Reviewed work sat uncommitted in two sessions (usage report). → 2.2.1
 
 - B4 (2026-11-22) Revisit plugin packaging if plugins gain rules, statusLine or settings support.
 - B3 (2026-11-22) Ship a generic headless-browser verify skill: the agreement says "drive the real flow
@@ -184,6 +217,8 @@ Later, not scheduled. `- B<n> (date) text`; built → `→ <id>`, dropped → `�
 - Under Git Bash on Windows a POSIX `cwd` (`/d/...`) is unreadable by Node; hand tests use `pwd -W`.
 
 ### Tooling
+- `/close-phase` gate 4's "this closing session not counted" assumes a separate closing session; when
+  the phase ran in that same session, count its row up to the closing commit and say so (D19).
 - `node --test tests/` fails on Node 24 (the dir is read as a module); use `node --test "tests/*.test.js"`.
 - Claude Code's safety check refuses `rm -rf` on a variable or glob target: scratch walks use literal
   paths under the session scratchpad and delete files by name.

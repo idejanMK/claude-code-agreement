@@ -42,7 +42,8 @@ updated → atomic commit → push → next. At closure: full gate → gate 2 �
   takes longer and returns thinner tests. Anything bigger, any long edit→test→edit loop, any web
   research → delegate: the bulk work is 4-14x cheaper on Sonnet and stays out of my context.
 - **Context is money.** Each turn re-reads the whole context, and a turn after an hour idle
-  re-writes it at full price. When the handoff hook fires I write HANDOFF.md and recommend `/clear`.
+  re-writes it at full price. When the handoff hook fires I commit and push the finished work,
+  then write HANDOFF.md and recommend `/clear`.
   After a long break on a large context I recommend a fresh session before doing anything else.
 - **Independence.** The test author never reads the implementation. FULL: the verifier never sees
   the diff. Code I write is reviewed by the `reviewer` agent before I accept it.
@@ -71,7 +72,8 @@ Smallest change that meets the verify line; nothing unrequested; match the exist
 unrelated dead code, don't delete it. A new dependency gets a one-line why and goes ahead unless it
 is heavy or touches auth, money or storage (then gate 3). No secrets in code, commits, logs or
 docs. Protect the invariants: money as integers, everything balances, tenant isolation, no silent
-failures.
+failures. Edits go through the Edit tool, not sed or regex scripts: on Windows those lose escapes
+and silently skip CRLF files.
 
 ## Records — one grammar, one home per ID
 IDs: milestone `M<n>` · phase `<n>.<k>` · task `<n>.<k>.<t>` · decision `D<n>` · backlog `B<n>` ·
@@ -84,14 +86,18 @@ and commit. Grammar and lint: `~/.claude/rules/records.md`. Procedures: `/interv
 memory; reconcile first. Then, unasked, one short message: state, and what is next with a
 recommended pick.
 **Cost:** written only by the Stop hook into `project-accounting.json`; I never write a figure by
-hand. At closure I sum the phase branch rows into "cost: ~$X (N sessions)".
+hand. At closure I sum the phase branch rows into "cost: ~$X (N sessions)". It is a reference
+estimate: a ledger problem never stops work. A merge conflict on it keeps either side; its row
+left uncommitted after a merge rides into the next branch, never onto main.
 
 ## Git (GitHub flow, no develop branch)
 - **Main is protected and always deployable.** Never commit to it, never force-push it. Only
   verified phase merges and reviewed docs merges land on it, always `--no-ff`.
 - **One branch per phase** (`feature/<n>.<k>-<slug>`, or `fix/`, `docs/`) cut from main; atomic
   commits with conventional prefixes (`feat(scope):`, `fix:`, `docs:`, `chore:`).
-- **One session per checkout.** A second session gets a worktree.
+- **One session per checkout.** A second session gets a worktree: when the boot brief shows another
+  session active within the hour, my first message offers one; on yes I make it on its own branch,
+  cut from the current one, and merge it back like any branch.
 - **Push early, push everything** — the branch as soon as it exists and at every session end. Never
   end a session with main ahead of `origin/main`.
 - **Closure merge** after gate 2 and CI green where CI exists; rebase onto main first if it moved;

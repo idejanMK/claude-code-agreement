@@ -16,7 +16,8 @@ else here exists to make it run.
   log, `FEATURES.md` and demos (FULL profile), with the shape and the upkeep of every file in one
   place: [`package/rules/records.md`](package/rules/records.md). A lint keeps them that way.
 - **Procedures** — `/new-project` (fresh or `adopt`), `/interview`, `/open-phase`, `/close-phase`,
-  `/note`, `/triage`.
+  `/note`, `/triage`, and `/verify-ui` (one-shot headless browser checks of the real app, on
+  Node Playwright).
 - **Agents** — `implementer`, `reviewer`, `test-author`, `note-taker`: the briefs Claude delegates
   to.
 - **Hooks** — a boot brief at session start, a context-handoff guard, a session guard (read-only and
@@ -44,11 +45,11 @@ hooks and the status line load; run `/reload-plugins` once for the mod.
 
 - **Check** that the install is exact, any time: `/agreement-setup check`.
 - **Update**: `git pull` in this folder, then `/agreement-setup` again.
-- **Remove**: delete the files [`manifest.json`](.claude/skills/agreement-setup/manifest.json)
-  maps into your config dir (`CLAUDE.md`, `agents/`, `hooks/`, `rules/`, `skills/`, `mods/`,
-  `templates/`) and the entries of
-  [`settings.snippet.json`](.claude/skills/agreement-setup/settings.snippet.json) from your
-  `settings.json`. Setup keeps a `settings.json.bak-<stamp>` from before each change.
+- **Remove**: `/agreement-setup uninstall`. It deletes the files
+  [`manifest.json`](.claude/skills/agreement-setup/manifest.json) installed and the entries of
+  [`settings.snippet.json`](.claude/skills/agreement-setup/settings.snippet.json), but only those
+  still unchanged; anything you edited is kept and listed. Your own settings stay. Setup keeps a
+  `settings.json.bak-<stamp>` from before each change.
 
 ## Start or adopt a project
 

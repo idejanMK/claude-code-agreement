@@ -1,6 +1,6 @@
 ---
 name: agreement-setup
-description: Install the working-agreement system into this machine's Claude Code config (~/.claude or CLAUDE_CONFIG_DIR) from the package in this repo, merge its settings without touching the user's own, and check that the install is exact. Use when the user says "install the agreement", "set up the agreement", "/agreement-setup", or "/agreement-setup check". Once per machine; rerun after a git pull to update.
+description: Install the working-agreement system into this machine's Claude Code config (~/.claude or CLAUDE_CONFIG_DIR) from the package in this repo, merge its settings without touching the user's own, and check that the install is exact. Use when the user says "install the agreement", "set up the agreement", "/agreement-setup", "/agreement-setup check", or "uninstall the agreement" / "/agreement-setup uninstall". Once per machine; rerun after a git pull to update.
 ---
 
 # /agreement-setup — install, update or check the package
@@ -16,6 +16,11 @@ user naming it. Script: `.claude/skills/agreement-setup/setup.js`. What it insta
 - `/agreement-setup` — install or update.
 - `/agreement-setup check` — compare only, change nothing (steps 1 and 5).
 - `/agreement-setup plan` — show what would change, change nothing (steps 1 and 2).
+- `/agreement-setup uninstall` — confirm with the user once, then run
+  `node .claude/skills/agreement-setup/setup.js uninstall`. It removes every package file and
+  settings entry that still equals the package, keeps and names what the user changed, backs
+  `settings.json` up first, and leaves the user's own entries alone. Report removed counts and each
+  kept item; a restart unloads the hooks.
 
 ## Steps
 
@@ -46,5 +51,4 @@ user naming it. Script: `.claude/skills/agreement-setup/setup.js`. What it insta
   permissions of the user stay as they are and never count as "not exact".
 - A package file the manifest does not cover makes `check` fail with "unlisted": add it to
   `manifest.json`, never ignore it.
-- Removal: the files are the manifest's targets, plus the settings keys in the snippet; the README
-  lists them.
+- Removal reads the same manifest and snippet as check, so the two never disagree on what is ours.
